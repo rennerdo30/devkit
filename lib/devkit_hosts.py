@@ -113,7 +113,7 @@ class Peers:
 
     def route(self, target, self_info, job=None):
         """Pick a host for a job: matching platform, shortest queue, this host on ties. Returns None for this host."""
-        want = TARGET_PLATFORM.get(target or "", PLATFORM)
+        want = TARGET_PLATFORM.get(target or "", self_info.get("platform") or PLATFORM)
         cands = [dict(self_info, self=True, online=True)] + [h for h in self.status() if h.get("online")]
         job = job or {}
         requirements = job.get("requires", {})
